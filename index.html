@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aqua Aesthetics | Project Tracker</title>
+    <style>
+      :root {
+        --bg-color: #09090b;
+        --glass-bg: rgba(24, 24, 27, 0.65);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text-main: #fafafa;
+        --text-muted: #a1a1aa;
+        --aqua-blue: #0ea5e9;
+        --aqua-glow: rgba(14, 165, 233, 0.4);
+        --accent-red: #f43f5e;
+        --accent-green: #10b981;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        background-image: radial-gradient(
+          circle at 50% 0%,
+          #1e1e24 0%,
+          transparent 70%
+        );
+        color: var(--text-main);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 500px;
+        width: 100%;
+        padding-bottom: 40px;
+      }
+
+      /* Header & Hero */
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .hero-image {
+        width: 100%;
+        height: 220px;
+        border-radius: 24px;
+        background-image: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop"); /* Gambar Aesthetic Placeholder */
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-image::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, var(--bg-color), transparent);
+      }
+
+      h1 {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #fff, var(--aqua-blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      #quote-box {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 8px;
+        font-style: italic;
+        padding: 0 20px;
+      }
+
+      /* Glassmorphism Card */
+      .card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Today's Workout Highlight */
+      #today-workout {
+        background: rgba(14, 165, 233, 0.1);
+        border: 1px solid var(--aqua-glow);
+      }
+      .workout-title {
+        color: var(--aqua-blue);
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .workout-list {
+        list-style: none;
+        color: #e4e4e7;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .workout-list li::before {
+        content: "⚡";
+        margin-right: 8px;
+        font-size: 12px;
+      }
+
+      /* Progress Trackers */
+      .tracker-group {
+        margin-bottom: 20px;
+      }
+      .tracker-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+      .bar-bg {
+        width: 100%;
+        height: 10px;
+        background-color: #27272a;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 8px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .fill-cal {
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+      }
+      .fill-pro {
+        background: linear-gradient(90deg, #3b82f6, var(--aqua-blue));
+      }
+      .fill-water {
+        background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      }
+
+      .input-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      input[type="number"] {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid #3f3f46;
+        background: rgba(0, 0, 0, 0.2);
+        color: white;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input[type="number"]:focus {
+        border-color: var(--aqua-blue);
+      }
+
+      button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          transform 0.1s,
+          opacity 0.2s;
+      }
+      button:active {
+        transform: scale(0.96);
+      }
+      .btn-add {
+        background-color: var(--text-main);
+        color: #000;
+      }
+      .btn-water {
+        background-color: #06b6d4;
+        color: #fff;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      /* Weight Tracker */
+      .weight-display {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--text-main);
+        text-align: center;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div
+          class="hero-image"
+          title="Ganti URL gambar di CSS .hero-image dengan foto Aqua Hoshino"
+        ></div>
+        <h1>AQUA AESTHETICS</h1>
+        <p id="quote-box">Loading mindset...</p>
+      </header>
+
+      <div class="card" id="today-workout">
+        <h2>
+          Fokus Hari Ini
+          <span
+            id="day-badge"
+            style="
+              font-size: 12px;
+              background: var(--aqua-blue);
+              color: #000;
+              padding: 2px 8px;
+              border-radius: 10px;
+            "
+            >Hari</span
+          >
+        </h2>
+        <div class="workout-title" id="workout-name">Memuat Jadwal...</div>
+        <ul class="workout-list" id="workout-details"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Nutrisi Harian</h2>
+
+        <div class="tracker-group">
+          <div class="tracker-header">
+            <span>Kalori Limit (1800 kcal)</span
+            ><span id="cal-val">0 / 1800</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill fill-cal" id="cal-bar" style="width: 0%"></div>
+          </div>
+          <div class="input-row">
+            <input
+              type="number"
+              id="cal-input"
+              placeholder="+ Kalori (mis: 350)"
+            />
+            <button class="btn-add" onclick="addData('cal', 1800)">
+              Catat
+            </button>
+          </div>
+        </div>
+
+        <div class="tracker-group">
+          <div class="tracker-header">
+            <span>Protein Target (130g)</span><span id="pro-val">0 / 130</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill fill-pro" id="pro-bar" style="width: 0%"></div>
+          </div>
+          <div class="input-row">
+            <input
+              type="number"
+              id="pro-input"
+              placeholder="+ Protein (mis: 25)"
+            />
+            <button class="btn-add" onclick="addData('pro', 130)">Catat</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Hidrasi (Target 3 Liter)</h2>
+        <div class="tracker-group">
+          <div class="tracker-header">
+            <span id="water-val">0 / 3000 ml</span>
+          </div>
+          <div class="bar-bg">
+            <div
+              class="bar-fill fill-water"
+              id="water-bar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <button class="btn-water" onclick="addWater()">
+            + Minum 1 Gelas (250ml)
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Log Berat Badan</h2>
+        <div class="weight-display"><span id="weight-val">--</span> kg</div>
+        <div class="input-row">
+          <input
+            type="number"
+            id="weight-input"
+            step="0.1"
+            placeholder="Update berat (kg)"
+          />
+          <button class="btn-add" onclick="updateWeight()">Update</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- 1. Quotes Motivasi Aqua ---
+      const quotes = [
+        "Aku akan menggunakan segalanya untuk mencapai tujuanku.",
+        "Dunia ini tidak adil, jadi aku harus memahat jalanku sendiri.",
+        "Emosi itu tidak perlu. Disiplin adalah yang utama.",
+        "Rasa sakit hari ini adalah ketajaman di hari esok.",
+        "Jangan biarkan dirimu puas hanya dengan menjadi rata-rata.",
+      ];
+      document.getElementById("quote-box").innerText =
+        `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+
+      // --- 2. Auto Day Detection & PPL Schedule ---
+      const schedule = {
+        1: {
+          name: "PUSH (Dada, Bahu, Tricep)",
+          details: [
+            "Push-ups: 4 set to failure (w/ ransel)",
+            "Elevated push-ups: 4 set to failure",
+            "Pike-ups: 4 set",
+            "Skull crushers: 4 set (10-25 reps)",
+            "Tricep dips: 4 set (10-25 reps)",
+          ],
+        },
+        2: {
+          name: "PULL (Punggung, Biceps, Perut)",
+          details: [
+            "Pull-ups: 4 set to failure",
+            "Chin-ups: 4 set to failure",
+            "L-raises (Bar): 4 set to failure",
+            "Alternative Abs: 4 set to failure",
+          ],
+        },
+        3: {
+          name: "LEGS (Kaki & Kardio Intens)",
+          details: [
+            "Pistol squats: 6 set/kaki",
+            "Burpees: 3 set (2 mnt on / 30s off)",
+            "Box jumps: 3 set (45s on / 20s off)",
+            "Bulgarian split squats: 3 set",
+          ],
+        },
+        4: {
+          name: "REST DAY",
+          details: [
+            "Istirahat total",
+            "Stretching ringan",
+            "Fokus pemulihan otot",
+          ],
+        },
+        5: {
+          name: "PUSH (Dada, Bahu, Tricep)",
+          details: [
+            "Push-ups: 4 set to failure (w/ ransel)",
+            "Elevated push-ups: 4 set to failure",
+            "Pike-ups: 4 set",
+            "Skull crushers: 4 set (10-25 reps)",
+            "Tricep dips: 4 set (10-25 reps)",
+          ],
+        },
+        6: {
+          name: "PULL (Punggung, Biceps, Perut)",
+          details: [
+            "Pull-ups: 4 set to failure",
+            "Chin-ups: 4 set to failure",
+            "L-raises (Bar): 4 set to failure",
+            "Alternative Abs: 4 set to failure",
+          ],
+        },
+        0: {
+          name: "LEGS (Kaki & Kardio Intens)",
+          details: [
+            "Pistol squats: 6 set/kaki",
+            "Burpees: 3 set (2 mnt on / 30s off)",
+            "Box jumps: 3 set (45s on / 20s off)",
+            "Bulgarian split squats: 3 set",
+          ],
+        }, // 0 is Sunday
+      };
+
+      const daysId = [
+        "Minggu",
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Jumat",
+        "Sabtu",
+      ];
+      const today = new Date();
+      const dayIndex = today.getDay();
+
+      document.getElementById("day-badge").innerText = daysId[dayIndex];
+      document.getElementById("workout-name").innerText =
+        schedule[dayIndex].name;
+      const ul = document.getElementById("workout-details");
+      schedule[dayIndex].details.forEach((item) => {
+        let li = document.createElement("li");
+        li.innerText = item;
+        ul.appendChild(li);
+      });
+
+      // --- 3. Smart Data Management (Auto-Reset Harian) ---
+      const todayStr = today.toISOString().split("T")[0];
+      let savedDate = localStorage.getItem("aqua_date");
+
+      if (savedDate !== todayStr) {
+        // Jika hari berganti, reset nutrisi dan air
+        localStorage.setItem("aqua_cal", 0);
+        localStorage.setItem("aqua_pro", 0);
+        localStorage.setItem("aqua_water", 0);
+        localStorage.setItem("aqua_date", todayStr);
+      }
+
+      let data = {
+        cal: parseInt(localStorage.getItem("aqua_cal")) || 0,
+        pro: parseInt(localStorage.getItem("aqua_pro")) || 0,
+        water: parseInt(localStorage.getItem("aqua_water")) || 0,
+        weight: localStorage.getItem("aqua_weight") || "--",
+      };
+
+      function updateUI() {
+        // Update Cal & Pro
+        document.getElementById("cal-val").innerText = `${data.cal} / 1800`;
+        document.getElementById("cal-bar").style.width =
+          `${Math.min((data.cal / 1800) * 100, 100)}%`;
+
+        document.getElementById("pro-val").innerText = `${data.pro} / 130`;
+        document.getElementById("pro-bar").style.width =
+          `${Math.min((data.pro / 130) * 100, 100)}%`;
+
+        // Update Water
+        document.getElementById("water-val").innerText =
+          `${data.water} / 3000 ml`;
+        document.getElementById("water-bar").style.width =
+          `${Math.min((data.water / 3000) * 100, 100)}%`;
+
+        // Update Weight
+        document.getElementById("weight-val").innerText = data.weight;
+      }
+
+      function addData(type, target) {
+        let input = document.getElementById(`${type}-input`);
+        let val = parseInt(input.value);
+        if (!isNaN(val) && val > 0) {
+          data[type] += val;
+          localStorage.setItem(`aqua_${type}`, data[type]);
+          input.value = "";
+          updateUI();
+        }
+      }
+
+      function addWater() {
+        data.water += 250; // 1 gelas = 250ml
+        localStorage.setItem("aqua_water", data.water);
+        updateUI();
+      }
+
+      function updateWeight() {
+        let val = document.getElementById("weight-input").value;
+        if (val) {
+          data.weight = parseFloat(val).toFixed(1);
+          localStorage.setItem("aqua_weight", data.weight);
+          document.getElementById("weight-input").value = "";
+          updateUI();
+        }
+      }
+
+      // Init UI
+      updateUI();
+    </script>
+  </body>
+</html>
